@@ -1,0 +1,231 @@
+/* ==========================================================================
+   GLOBALNI STILOVI
+   --------------------------------------------------------------------------
+   Ulazna tačka za sav CSS. Uvozi se jednom, u src/layouts/Layout.astro.
+   ========================================================================== */
+
+/* Redosled slojeva (cascade layers). Kasniji sloj uvek pobeđuje raniji,
+   bez obzira na specifičnost selektora i redosled učitavanja fajlova:
+
+     tokens → reset → base → components → utilities
+
+   Posledica: utility klasa uvek ima poslednju reč, bez !important.
+   Stilove komponenti (<style> u .astro fajlovima) uvek omotaj u
+   @layer components { ... }. Stil van sloja pobedio bi sve slojeve.
+
+   Isti redosled je zaključan i u <head>-u u Layout.astro. Ako ga
+   menjaš, promeni ga na oba mesta. */
+@layer tokens, reset, base, components, utilities;
+
+@import "./variables.css";
+@import "./utilities.css";
+
+/* ==========================================================================
+   RESET
+   Uklanja razlike između browsera i podrazumevane margine.
+   ========================================================================== */
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: break-word;
+  }
+
+  /* Liste sa role="list" se koriste za navigaciju i mreže kartica */
+  ul[role="list"],
+  ol[role="list"] {
+    list-style: none;
+    padding: 0;
+  }
+
+  /* Poštuje sistemsko podešavanje za smanjeno kretanje */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   OSNOVNI STILOVI ELEMENATA
+   Podrazumevani izgled HTML tagova, iz varijabli.
+   ========================================================================== */
+@layer base {
+  html {
+    /* Linkovi ka sekcijama ne završavaju ispod sticky navigacije */
+    scroll-padding-top: var(--navbar-height);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: var(--font-size-text-regular);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-text);
+    color: var(--color-text-primary);
+    background-color: var(--color-background-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading);
+    line-height: var(--line-height-heading);
+  }
+
+  h1 {
+    font-size: var(--font-size-h1);
+  }
+
+  h2 {
+    font-size: var(--font-size-h2);
+  }
+
+  h3 {
+    font-size: var(--font-size-h3);
+  }
+
+  h4 {
+    font-size: var(--font-size-h4);
+  }
+
+  h5 {
+    font-size: var(--font-size-h5);
+  }
+
+  h6 {
+    font-size: var(--font-size-h6);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: var(--focus-outline-width) solid var(--color-focus);
+    outline-offset: var(--focus-outline-offset);
+  }
+}
+
+/* ==========================================================================
+   GLOBALNE KOMPONENTE
+   Klase koje se koriste na celom sajtu, nezavisno od sekcije.
+   ========================================================================== */
+@layer components {
+  /* ------------------------------------------------------------------------
+     Struktura stranice
+     page-wrapper > navbar_component + main-wrapper + footer_component
+     Footer ostaje na dnu ekrana i kada je stranica kratka.
+     ------------------------------------------------------------------------ */
+  .page-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .main-wrapper {
+    flex: 1;
+  }
+
+  /* ------------------------------------------------------------------------
+     Dugme
+     Osnovna klasa .button, varijante preko kombo klasa is-*:
+       <a class="button">...</a>
+       <a class="button is-secondary">...</a>
+     ------------------------------------------------------------------------ */
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--button-padding-vertical) var(--button-padding-horizontal);
+    border: var(--border-width) solid var(--color-background-brand);
+    border-radius: var(--radius-small);
+    background-color: var(--color-background-brand);
+    color: var(--color-text-alternate);
+    font-size: var(--font-size-text-regular);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-heading);
+    text-align: center;
+    text-decoration: none;
+    transition:
+      background-color var(--transition-base),
+      border-color var(--transition-base),
+      color var(--transition-base);
+  }
+
+  .button:hover {
+    background-color: var(--color-background-brand-hover);
+    border-color: var(--color-background-brand-hover);
+  }
+
+  .button.is-secondary {
+    background-color: transparent;
+    border-color: var(--color-border-strong);
+    color: var(--color-text-primary);
+  }
+
+  .button.is-secondary:hover {
+    background-color: var(--color-background-secondary);
+    border-color: var(--color-border-strong);
+  }
+}

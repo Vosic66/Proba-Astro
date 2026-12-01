@@ -1,0 +1,51 @@
+---
+/**
+ * Osnovni layout za sve stranice.
+ *
+ * Struktura (Client-First):
+ *   page-wrapper
+ *     navbar_component   globalna komponenta, van <main>
+ *     main-wrapper       <main>, ovde idu sekcije stranice (slot)
+ *     footer_component   globalna komponenta, van <main>
+ *
+ * Redosled CSS slojeva se zaključava prvim <style> tagom u <head>-u.
+ * Astro ubacuje CSS fajlove na kraj <head>-a, pa je ova linija uvek
+ * prva i redosled važi bez obzira na to kojim redom stranica uvozi
+ * komponente.
+ */
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Astro starter zasnovan na Client-First sistemu imenovanja.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="sr-Latn">
+  <head>
+    <meta charset="utf-8" />
+    <style is:inline>@layer tokens, reset, base, components, utilities;</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <Navbar />
+      <main class="main-wrapper">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

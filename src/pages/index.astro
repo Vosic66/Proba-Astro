@@ -1,0 +1,17 @@
+---
+/**
+ * Početna stranica. Sastoji se samo od sekcija; navigacija i footer
+ * dolaze iz Layout.astro.
+ */
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import CardsSection from '../components/CardsSection.astro';
+---
+
+<Layout
+  title="Početna | Client-First Astro starter"
+  description="Astro starter zasnovan na Client-First sistemu imenovanja, napisan u čistom CSS-u."
+>
+  <Hero />
+  <CardsSection />
+</Layout>

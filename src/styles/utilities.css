@@ -1,0 +1,494 @@
+/* ==========================================================================
+   UTILITY KLASE (Client-First)
+   --------------------------------------------------------------------------
+   Svaka klasa radi jednu stvar i čita vrednosti isključivo iz variables.css.
+
+   Sve je u sloju "utilities", poslednjem u redosledu slojeva (vidi
+   global.css). Zato utility klasa uvek pobeđuje stil komponente, bez
+   !important.
+
+   Redosled unutar fajla je bitan: klase koje treba da pobede (smer
+   margine, align-center, responsive varijante) stoje posle osnovnih.
+   ========================================================================== */
+
+@layer utilities {
+  /* ------------------------------------------------------------------------
+     STRUKTURA SEKCIJE
+     section_ime > padding-global > container-* > padding-section-* > sadržaj
+     ------------------------------------------------------------------------ */
+
+  /* Horizontalni razmak od ivica ekrana */
+  .padding-global {
+    padding-left: var(--padding-global);
+    padding-right: var(--padding-global);
+  }
+
+  /* Kontejneri: ograničavaju širinu i centriraju sadržaj */
+  .container-small,
+  .container-medium,
+  .container-large {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .container-small {
+    max-width: var(--container-small);
+  }
+
+  .container-medium {
+    max-width: var(--container-medium);
+  }
+
+  .container-large {
+    max-width: var(--container-large);
+  }
+
+  /* Vertikalni razmak sekcije */
+  .padding-section-small {
+    padding-top: var(--padding-section-small);
+    padding-bottom: var(--padding-section-small);
+  }
+
+  .padding-section-medium {
+    padding-top: var(--padding-section-medium);
+    padding-bottom: var(--padding-section-medium);
+  }
+
+  .padding-section-large {
+    padding-top: var(--padding-section-large);
+    padding-bottom: var(--padding-section-large);
+  }
+
+  /* ------------------------------------------------------------------------
+     TIPOGRAFIJA: naslovi
+     Izgled naslova nezavisno od taga. Primer: <h2 class="heading-style-h4">
+     je semantički h2, a vizuelno h4.
+     ------------------------------------------------------------------------ */
+  .heading-style-h1,
+  .heading-style-h2,
+  .heading-style-h3,
+  .heading-style-h4,
+  .heading-style-h5,
+  .heading-style-h6 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading);
+    line-height: var(--line-height-heading);
+  }
+
+  .heading-style-h1 {
+    font-size: var(--font-size-h1);
+  }
+
+  .heading-style-h2 {
+    font-size: var(--font-size-h2);
+  }
+
+  .heading-style-h3 {
+    font-size: var(--font-size-h3);
+  }
+
+  .heading-style-h4 {
+    font-size: var(--font-size-h4);
+  }
+
+  .heading-style-h5 {
+    font-size: var(--font-size-h5);
+  }
+
+  .heading-style-h6 {
+    font-size: var(--font-size-h6);
+  }
+
+  /* ------------------------------------------------------------------------
+     TIPOGRAFIJA: veličina teksta
+     ------------------------------------------------------------------------ */
+  .text-size-tiny {
+    font-size: var(--font-size-text-tiny);
+  }
+
+  .text-size-small {
+    font-size: var(--font-size-text-small);
+  }
+
+  .text-size-regular {
+    font-size: var(--font-size-text-regular);
+  }
+
+  .text-size-medium {
+    font-size: var(--font-size-text-medium);
+  }
+
+  .text-size-large {
+    font-size: var(--font-size-text-large);
+  }
+
+  /* ------------------------------------------------------------------------
+     TIPOGRAFIJA: debljina
+     ------------------------------------------------------------------------ */
+  .text-weight-light {
+    font-weight: var(--font-weight-light);
+  }
+
+  .text-weight-normal {
+    font-weight: var(--font-weight-normal);
+  }
+
+  .text-weight-medium {
+    font-weight: var(--font-weight-medium);
+  }
+
+  .text-weight-semibold {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .text-weight-bold {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .text-weight-xbold {
+    font-weight: var(--font-weight-xbold);
+  }
+
+  /* ------------------------------------------------------------------------
+     TIPOGRAFIJA: poravnanje
+     ------------------------------------------------------------------------ */
+  .text-align-left {
+    text-align: left;
+  }
+
+  .text-align-center {
+    text-align: center;
+  }
+
+  .text-align-right {
+    text-align: right;
+  }
+
+  /* ------------------------------------------------------------------------
+     TIPOGRAFIJA: stil
+     ------------------------------------------------------------------------ */
+  .text-style-allcaps {
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-allcaps);
+  }
+
+  .text-style-muted {
+    opacity: var(--opacity-muted);
+  }
+
+  /* ------------------------------------------------------------------------
+     BOJE: tekst
+     ------------------------------------------------------------------------ */
+  .text-color-primary {
+    color: var(--color-text-primary);
+  }
+
+  .text-color-secondary {
+    color: var(--color-text-secondary);
+  }
+
+  .text-color-alternate {
+    color: var(--color-text-alternate);
+  }
+
+  .text-color-brand {
+    color: var(--color-text-brand);
+  }
+
+  /* ------------------------------------------------------------------------
+     BOJE: pozadina
+     ------------------------------------------------------------------------ */
+  .background-color-primary {
+    background-color: var(--color-background-primary);
+  }
+
+  .background-color-secondary {
+    background-color: var(--color-background-secondary);
+  }
+
+  .background-color-alternate {
+    background-color: var(--color-background-alternate);
+  }
+
+  .background-color-brand {
+    background-color: var(--color-background-brand);
+  }
+
+  /* ------------------------------------------------------------------------
+     MARGINE
+     Dve klase zajedno: veličina + smer.
+       <div class="margin-bottom margin-medium">...</div>
+     Klasa veličine postavlja marginu na sve četiri strane, a klasa smera
+     anulira sve strane osim izabrane. Klase idu na omotač oko elementa.
+     ------------------------------------------------------------------------ */
+
+  /* Veličina */
+  .margin-0 {
+    margin: 0;
+  }
+
+  .margin-tiny {
+    margin: var(--space-tiny);
+  }
+
+  .margin-xxsmall {
+    margin: var(--space-xxsmall);
+  }
+
+  .margin-xsmall {
+    margin: var(--space-xsmall);
+  }
+
+  .margin-small {
+    margin: var(--space-small);
+  }
+
+  .margin-medium {
+    margin: var(--space-medium);
+  }
+
+  .margin-large {
+    margin: var(--space-large);
+  }
+
+  .margin-xlarge {
+    margin: var(--space-xlarge);
+  }
+
+  .margin-xxlarge {
+    margin: var(--space-xxlarge);
+  }
+
+  .margin-huge {
+    margin: var(--space-huge);
+  }
+
+  .margin-xhuge {
+    margin: var(--space-xhuge);
+  }
+
+  .margin-xxhuge {
+    margin: var(--space-xxhuge);
+  }
+
+  /* Smer (mora stajati posle veličine) */
+  .margin-top {
+    margin-right: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+  }
+
+  .margin-bottom {
+    margin-top: 0;
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  .margin-left {
+    margin-top: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+  }
+
+  .margin-right {
+    margin-top: 0;
+    margin-bottom: 0;
+    margin-left: 0;
+  }
+
+  .margin-vertical {
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  .margin-horizontal {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     PADDING
+     Isti sistem kao margine: veličina + smer.
+       <div class="padding-top padding-large">...</div>
+     ------------------------------------------------------------------------ */
+
+  /* Veličina */
+  .padding-0 {
+    padding: 0;
+  }
+
+  .padding-tiny {
+    padding: var(--space-tiny);
+  }
+
+  .padding-xxsmall {
+    padding: var(--space-xxsmall);
+  }
+
+  .padding-xsmall {
+    padding: var(--space-xsmall);
+  }
+
+  .padding-small {
+    padding: var(--space-small);
+  }
+
+  .padding-medium {
+    padding: var(--space-medium);
+  }
+
+  .padding-large {
+    padding: var(--space-large);
+  }
+
+  .padding-xlarge {
+    padding: var(--space-xlarge);
+  }
+
+  .padding-xxlarge {
+    padding: var(--space-xxlarge);
+  }
+
+  .padding-huge {
+    padding: var(--space-huge);
+  }
+
+  .padding-xhuge {
+    padding: var(--space-xhuge);
+  }
+
+  .padding-xxhuge {
+    padding: var(--space-xxhuge);
+  }
+
+  /* Smer (mora stajati posle veličine) */
+  .padding-top {
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+  }
+
+  .padding-bottom {
+    padding-top: 0;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .padding-left {
+    padding-top: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+  }
+
+  .padding-right {
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+  }
+
+  .padding-vertical {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .padding-horizontal {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     MAKSIMALNA ŠIRINA
+     ------------------------------------------------------------------------ */
+  .max-width-xxsmall {
+    width: 100%;
+    max-width: var(--max-width-xxsmall);
+  }
+
+  .max-width-xsmall {
+    width: 100%;
+    max-width: var(--max-width-xsmall);
+  }
+
+  .max-width-small {
+    width: 100%;
+    max-width: var(--max-width-small);
+  }
+
+  .max-width-medium {
+    width: 100%;
+    max-width: var(--max-width-medium);
+  }
+
+  .max-width-large {
+    width: 100%;
+    max-width: var(--max-width-large);
+  }
+
+  .max-width-xlarge {
+    width: 100%;
+    max-width: var(--max-width-xlarge);
+  }
+
+  .max-width-xxlarge {
+    width: 100%;
+    max-width: var(--max-width-xxlarge);
+  }
+
+  .max-width-full {
+    width: 100%;
+    max-width: none;
+  }
+
+  /* Centriranje bloka. Stoji posle margina, pa radi i u kombinaciji
+     sa margin-bottom/margin-top na istom elementu. */
+  .align-center {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ------------------------------------------------------------------------
+     SAKRIVANJE
+     ------------------------------------------------------------------------ */
+  .hide {
+    display: none;
+  }
+
+  /* ------------------------------------------------------------------------
+     RESPONSIVE VARIJANTE
+     Važe za navedeni breakpoint i sve manje ekrane.
+     ------------------------------------------------------------------------ */
+
+  /* Tablet (991px i manje) */
+  @media (max-width: 991px) {
+    .max-width-full-tablet {
+      max-width: none;
+    }
+
+    .hide-tablet {
+      display: none;
+    }
+  }
+
+  /* Mobile landscape (767px i manje) */
+  @media (max-width: 767px) {
+    .max-width-full-mobile-landscape {
+      max-width: none;
+    }
+
+    .hide-mobile-landscape {
+      display: none;
+    }
+  }
+
+  /* Mobile portrait (479px i manje) */
+  @media (max-width: 479px) {
+    .max-width-full-mobile-portrait {
+      max-width: none;
+    }
+
+    .hide-mobile-portrait {
+      display: none;
+    }
+  }
+}

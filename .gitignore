@@ -1,0 +1,21 @@
+# Rezultat builda
+dist/
+
+# Tipovi koje Astro generiše
+.astro/
+
+# Zavisnosti
+node_modules/
+
+# Logovi
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Promenljive okruženja
+.env
+.env.production
+
+# Sistemski fajlovi
+.DS_Store

@@ -1,0 +1,110 @@
+---
+/**
+ * Sekcija sa tri kartice.
+ *
+ * section_cards > padding-global > container-large > padding-section-medium > sadržaj
+ *
+ * Sadržaj kartica je u nizu ispod. Kartica se dodaje ili menja
+ * izmenom podataka, bez diranja HTML-a.
+ */
+
+interface Card {
+  title: string;
+  text: string;
+}
+
+const cards: Card[] = [
+  {
+    title: 'Brz sajt',
+    text: 'Placeholder tekst za prvu karticu. Kratko objašnjenje prednosti koju korisnik dobija.',
+  },
+  {
+    title: 'Čist kod',
+    text: 'Placeholder tekst za drugu karticu. Jedna ili dve rečenice su sasvim dovoljne.',
+  },
+  {
+    title: 'Lako održavanje',
+    text: 'Placeholder tekst za treću karticu. Sadržaj se menja u nizu na vrhu komponente.',
+  },
+];
+---
+
+<section id="usluge" class="section_cards" aria-labelledby="cards-heading">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-medium">
+        <div class="margin-bottom margin-xlarge">
+          <div class="max-width-medium align-center text-align-center">
+            <div class="margin-bottom margin-xsmall">
+              <p class="text-size-small text-weight-semibold text-style-allcaps text-color-brand">
+                Usluge
+              </p>
+            </div>
+            <h2 id="cards-heading" class="heading-style-h2">Šta dobijate</h2>
+          </div>
+        </div>
+
+        <ul class="cards_list" role="list">
+          {
+            cards.map((card, index) => (
+              <li class="cards_item">
+                <div class="padding-medium">
+                  <div class="margin-bottom margin-small">
+                    <span
+                      class="text-size-small text-weight-bold text-color-brand"
+                      aria-hidden="true"
+                    >
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <div class="margin-bottom margin-xxsmall">
+                    <h3 class="heading-style-h4">{card.title}</h3>
+                  </div>
+                  <p class="text-color-secondary">{card.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @layer components {
+    .section_cards {
+      background-color: var(--color-background-secondary);
+    }
+
+    .cards_list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-medium);
+    }
+
+    .cards_item {
+      background-color: var(--color-background-primary);
+      border: var(--border-width) solid var(--color-border-primary);
+      border-radius: var(--radius-medium);
+    }
+
+    /* Tablet: dve kolone, poslednja kartica bez para zauzima ceo red */
+    @media (max-width: 991px) {
+      .cards_list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cards_item:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Mobile landscape: kartice jedna ispod druge */
+    @media (max-width: 767px) {
+      .cards_list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+</style>

@@ -1,0 +1,205 @@
+---
+/**
+ * Navbar: globalna komponenta, nije sekcija, pa nosi naziv navbar_component.
+ * Nalazi se u Layout.astro, iznad main-wrapper-a.
+ *
+ * Na 767px i manje linkovi se sklapaju u meni koji otvara dugme.
+ * Stanje menija čuva atribut aria-expanded na dugmetu, a CSS ga čita.
+ */
+
+interface NavLink {
+  label: string;
+  href: string;
+}
+
+const links: NavLink[] = [
+  { label: 'Početna', href: '/' },
+  { label: 'O nama', href: '#' },
+  { label: 'Usluge', href: '#usluge' },
+  { label: 'Kontakt', href: '#kontakt' },
+];
+---
+
+<header class="navbar_component">
+  <div class="padding-global">
+    <div class="container-large">
+      <nav class="navbar_container" aria-label="Glavna navigacija">
+        <a href="/" class="navbar_logo-link">
+          <span class="text-size-large text-weight-bold">Logo</span>
+        </a>
+
+        <button
+          class="navbar_menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="navbar-menu"
+          aria-label="Otvori meni"
+        >
+          <svg
+            class="navbar_icon-open"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg
+            class="navbar_icon-close"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+
+        <ul id="navbar-menu" class="navbar_menu" role="list">
+          {
+            links.map((link) => (
+              <li>
+                <a href={link.href} class="navbar_link text-weight-medium">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Otvaranje i zatvaranje mobilnog menija
+  const button = document.querySelector<HTMLButtonElement>('.navbar_menu-button');
+  const menu = document.querySelector<HTMLElement>('.navbar_menu');
+
+  if (button && menu) {
+    const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+
+    const setOpen = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? 'Zatvori meni' : 'Otvori meni');
+    };
+
+    button.addEventListener('click', () => setOpen(!isOpen()));
+
+    // Klik na link zatvara meni (bitno za linkove ka sekcijama na istoj strani)
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    // Escape zatvara meni i vraća fokus na dugme
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isOpen()) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  @layer components {
+    .navbar_component {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-index-navbar);
+      background-color: var(--color-background-primary);
+      border-bottom: var(--border-width) solid var(--color-border-primary);
+    }
+
+    .navbar_container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-medium);
+      min-height: var(--navbar-height);
+    }
+
+    .navbar_logo-link {
+      color: var(--color-text-primary);
+      text-decoration: none;
+    }
+
+    .navbar_menu {
+      display: flex;
+      align-items: center;
+      gap: var(--space-medium);
+    }
+
+    .navbar_link {
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      transition: color var(--transition-base);
+    }
+
+    .navbar_link:hover {
+      color: var(--color-text-primary);
+    }
+
+    /* Dugme za meni je skriveno na većim ekranima */
+    .navbar_menu-button {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xxsmall);
+      border: 0;
+      background-color: transparent;
+      color: var(--color-text-primary);
+    }
+
+    .navbar_menu-button svg {
+      width: var(--icon-size-medium);
+      height: var(--icon-size-medium);
+    }
+
+    .navbar_icon-close {
+      display: none;
+    }
+
+    .navbar_menu-button[aria-expanded='true'] .navbar_icon-open {
+      display: none;
+    }
+
+    .navbar_menu-button[aria-expanded='true'] .navbar_icon-close {
+      display: block;
+    }
+
+    /* Mobile landscape: linkovi prelaze u padajući meni */
+    @media (max-width: 767px) {
+      .navbar_menu-button {
+        display: flex;
+      }
+
+      .navbar_menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: var(--space-xsmall) var(--padding-global);
+        background-color: var(--color-background-primary);
+        border-bottom: var(--border-width) solid var(--color-border-primary);
+      }
+
+      .navbar_menu-button[aria-expanded='true'] + .navbar_menu {
+        display: flex;
+      }
+
+      .navbar_link {
+        display: block;
+        padding: var(--space-xsmall) 0;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,132 @@
+---
+/**
+ * Footer: globalna komponenta, nije sekcija, pa nosi naziv footer_component.
+ * Nalazi se u Layout.astro, ispod main-wrapper-a.
+ *
+ * footer_component > padding-global > container-large > padding-vertical padding-xxlarge > sadržaj
+ */
+
+interface FooterLink {
+  label: string;
+  href: string;
+}
+
+const links: FooterLink[] = [
+  { label: 'Početna', href: '/' },
+  { label: 'O nama', href: '#' },
+  { label: 'Usluge', href: '#usluge' },
+  { label: 'Kontakt', href: '#kontakt' },
+];
+
+// Godina se računa u trenutku builda
+const year = new Date().getFullYear();
+---
+
+<footer id="kontakt" class="footer_component">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-vertical padding-xxlarge">
+        <div class="footer_top">
+          <div class="max-width-small">
+            <div class="margin-bottom margin-xsmall">
+              <a href="/" class="footer_logo-link">
+                <span class="text-size-large text-weight-bold">Logo</span>
+              </a>
+            </div>
+            <div class="margin-bottom margin-xsmall">
+              <p class="text-size-small">
+                Kratak opis firme ili projekta. Placeholder tekst koji se menja za svaki sajt.
+              </p>
+            </div>
+            <a href="mailto:info@example.com" class="footer_link text-size-small">
+              info@example.com
+            </a>
+          </div>
+
+          <nav aria-label="Navigacija u futeru">
+            <ul class="footer_links" role="list">
+              {
+                links.map((link) => (
+                  <li>
+                    <a href={link.href} class="footer_link text-size-small text-weight-medium">
+                      {link.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+        </div>
+
+        <div class="margin-top margin-large">
+          <div class="footer_divider"></div>
+        </div>
+
+        <div class="margin-top margin-small">
+          <div class="footer_bottom">
+            <p class="text-size-small">© {year} Naziv firme. Sva prava zadržana.</p>
+            <a href="#" class="footer_link text-size-small">Politika privatnosti</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  @layer components {
+    .footer_component {
+      background-color: var(--color-background-alternate);
+      color: var(--color-text-alternate-secondary);
+    }
+
+    .footer_top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-large);
+    }
+
+    .footer_logo-link {
+      color: var(--color-text-alternate);
+      text-decoration: none;
+    }
+
+    .footer_links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xsmall) var(--space-medium);
+    }
+
+    .footer_link {
+      color: var(--color-text-alternate-secondary);
+      text-decoration: none;
+      transition: color var(--transition-base);
+    }
+
+    .footer_link:hover {
+      color: var(--color-text-alternate);
+    }
+
+    .footer_divider {
+      height: var(--border-width);
+      background-color: var(--color-border-alternate);
+    }
+
+    .footer_bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-xsmall);
+    }
+
+    /* Mobile landscape: kolone jedna ispod druge */
+    @media (max-width: 767px) {
+      .footer_top,
+      .footer_bottom {
+        flex-direction: column;
+      }
+    }
+  }
+</style>

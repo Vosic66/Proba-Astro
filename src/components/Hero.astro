@@ -1,0 +1,61 @@
+---
+/**
+ * Hero sekcija: naslov, podnaslov i dva dugmeta.
+ *
+ * section_hero > padding-global > container-large > padding-section-large > hero_content
+ *
+ * Razmaci i tipografija su isključivo utility klase. Custom klase
+ * (hero_content, hero_buttons) drže samo raspored.
+ */
+---
+
+<section class="section_hero" aria-labelledby="hero-heading">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="padding-section-large">
+        <div class="hero_content">
+          <div class="max-width-large text-align-center">
+            <div class="margin-bottom margin-xsmall">
+              <p class="text-size-small text-weight-semibold text-style-allcaps text-color-brand">
+                Astro starter
+              </p>
+            </div>
+            <div class="margin-bottom margin-small">
+              <h1 id="hero-heading" class="heading-style-h1">
+                Sajtovi koji su brzi, čisti i laki za održavanje
+              </h1>
+            </div>
+            <p class="text-size-medium text-color-secondary">
+              Ovo je podnaslov koji se menja za svaki projekat. Ovde ide kratak opis
+              onoga što nudite, kome je namenjeno i zašto vredi nastaviti dalje.
+            </p>
+          </div>
+
+          <div class="margin-top margin-medium">
+            <div class="hero_buttons">
+              <a href="#usluge" class="button">Pogledaj usluge</a>
+              <a href="#kontakt" class="button is-secondary">Kontaktiraj nas</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @layer components {
+    .hero_content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero_buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-xsmall);
+    }
+  }
+</style>
